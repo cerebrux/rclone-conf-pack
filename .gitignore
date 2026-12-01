@@ -1,0 +1,5 @@
+# Prevent sensitive rclone backups and configs from being committed
+rclone-conf.tar
+*.tar
+rclone.conf
+exclude.txt
