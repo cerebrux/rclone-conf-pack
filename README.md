@@ -1,12 +1,23 @@
-# rclone-conf-pack
+# Rclone Config Packer
 
-A lightweight Bash script to safely back up (`--collect`) and restore (`--deploy`) your `rclone` configuration (`~/.config/rclone/rclone.conf`) and optional `exclude.txt` across machines.
+A lightweight Bash script to safely :
+- back up
+- and restore your `rclone` configuration (`~/.config/rclone/rclone.conf`) and optional `exclude.txt`, to other linux/macOS machines.
+
+## Why I created this script?
+
+Before formatting a disk, reinstalling an OS, or switching to a new machine, you need a safe way to carry your `rclone` remotes, OAuth tokens, and encryption keys with you. Without `rclone.conf`, an encrypted cloud backup is unrecoverable.
+
+I built `rclone-conf-pack` (based on the article [Encrypted Backup Home to Google Drive using RClone on Ubuntu/Debian](https://cerebrux.net/2026/11/25/encrypted-backup-home-google-drive-rclone-ubuntu-debian/)) for that exact workflow:
+1. Run `--collect` on the old system to pack `rclone.conf` (and `exclude.txt`) into a single `600`-permission archive.
+2. Save `rclone-conf.tar` to a secure USB drive or password manager, then format the disk or set up the new machine.
+3. Install `rclone` and `git` on the fresh system, clone this repo, copy the `rclone-conf.tar` file to the same directory as the one containing the `rclone-conf.sh` script. and run `--deploy` to restore your settings from `rclone-conf.tar`.
+4. Browse and restore your files and folders from the remote using the commands in the [Cheatsheet](#useful-rclone-cheatsheet).
 
 ## Features
 
-- **Collect (`--collect`)**: Packages `~/.config/rclone/rclone.conf` (and `~/.config/rclone/exclude.txt`, if present) into `rclone-conf.tar` with `600` permissions.
-- **Deploy (`--deploy`)**: Extracts `rclone-conf.tar` directly into `$HOME/.config/rclone/` and enforces owner-only (`600`) permissions on `rclone.conf`.
-- **Portable across usernames**: Files are stored relative to `$HOME` (`.config/rclone/...`), so restoring works even if your username differs on the new machine.
+- **`--collect`**: Packages `~/.config/rclone/rclone.conf` (and `~/.config/rclone/exclude.txt`, if present) into `rclone-conf.tar` with `600` permissions.
+- **`--deploy`**: Extracts `rclone-conf.tar` directly into `$HOME/.config/rclone/` and enforces owner-only (`600`) permissions on `rclone.conf`.
 - **No `sudo` required**: Operates strictly within your user home directory.
 
 ## Requirements
